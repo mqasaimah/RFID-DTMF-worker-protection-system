@@ -1,0 +1,35 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary Files
+*.tmp
+*.log
+*.cache
+
+# Node modules (if you add any in the future)
+node_modules/
+package-lock.json
+
+# Build files (if you add any build process)
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+
+# Backup files
+*.bak
+*.backup
+
+# Empty text files (optional - remove if you want to track RFID.txt)
+# RFID.txt

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assisted Worker Protection System - Radio Frequency Operations Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">AWPS</div>
+                <div class="logo-subtitle">OPERATIONS DASHBOARD</div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link" data-page="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="responders">
+                            <span class="nav-icon">👥</span>
+                            <span>Responders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="vehicles">
+                            <span class="nav-icon">🚗</span>
+                            <span>Vehicles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="alerts">
+                            <span class="nav-icon">🚨</span>
+                            <span>Alerts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="traffic">
+                            <span class="nav-icon">🚦</span>
+                            <span>Traffic Control</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="map">
+                            <span class="nav-icon">🗺️</span>
+                            <span>Operations Map</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="settings">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="system-status-badge">
+                    <span class="status-dot"></span>
+                    <span>Radio Signal Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search here..." class="search-input">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Command+Center&background=8b1515&color=fff&size=40" alt="User">
+                        </div>
+                        <div class="user-info">
+                            <div class="user-name">Command Center</div>
+                            <div class="user-role">Operations Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>Hi Command Center, Checkout your latest operations and their progress.</h2>
+            </div>
+
+            <!-- KPI Cards Row -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">ACTIVE UNITS</span>
+                    </div>
+                    <div class="kpi-value" id="activeUnits">0</div>
+                    <div class="kpi-subtitle">Radio Signals Detected</div>
+                    <div class="kpi-badge positive">+12%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">EMERGENCY ALERTS</span>
+                    </div>
+                    <div class="kpi-value alert-value" id="emergencyAlerts">0</div>
+                    <div class="kpi-subtitle">Priority Signals</div>
+                    <div class="kpi-badge negative">Critical</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">TRAFFIC SIGNALS</span>
+                    </div>
+                    <div class="kpi-value" id="trafficSignals">0</div>
+                    <div class="kpi-subtitle">Emergency Override Active</div>
+                    <div class="kpi-badge positive">Active</div>
+                </div>
+            </div>
+
+            <!-- Page Content Container -->
+            <div id="pageContent">
+                <!-- Dashboard Page (Default) -->
+                <div class="page-content active" data-page-content="dashboard">
+                    <!-- Main Content Grid -->
+                    <div class="content-grid">
+                        <!-- Left Column: Responders List -->
+                        <div class="content-card responders-card">
+                            <div class="card-header">
+                                <h3>Active Responders</h3>
+                                <span class="card-badge">Radio Signal-Based</span>
+                            </div>
+                            <div class="responders-list" id="respondersList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Center Column: Map -->
+                        <div class="content-card map-card">
+                            <div class="card-header">
+                                <h3>Operations Map</h3>
+                                <span class="card-badge">RFID Tracking</span>
+                            </div>
+                            <div class="city-map-container">
+                                <div class="city-map" id="cityMap">
+                                    <!-- Map with responder markers will be rendered here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Vehicles -->
+                        <div class="content-card vehicles-card">
+                            <div class="card-header">
+                                <h3>Emergency Vehicles</h3>
+                                <span class="card-badge">Frequency Pattern</span>
+                            </div>
+                            <div class="vehicles-list" id="vehiclesList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Alerts and Traffic Signals -->
+                    <div class="bottom-row">
+                        <div class="content-card alerts-card">
+                            <div class="card-header">
+                                <h3>Emergency Alerts & Priority Signals</h3>
+                                <span class="card-badge">DTMF Processing</span>
+                            </div>
+                            <div class="alerts-container" id="alertsContainer">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="content-card traffic-card">
+                            <div class="card-header">
+                                <h3>Traffic Signal Control</h3>
+                                <span class="card-badge">Override System</span>
+                            </div>
+                            <div class="traffic-signals-grid" id="trafficSignalsGrid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responders Page -->
+                <div class="page-content" data-page-content="responders">
+                    <div class="page-header">
+                        <h2>Responders Management</h2>
+                        <p>Monitor and manage all active responders in the field</p>
+                    </div>
+                    <div class="content-card full-width">
+                        <div class="card-header">
+                            <h3>All Responders</h3>
+                            <span class="card-badge">Radio Signal-Based</span>
+                        </div>
+                        <div class="responders-list" id="respondersListPage">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicles Page -->
+                <div class="page-content" data-page-content="vehicles">
+                    <div class="page-header">
+                        <h2>Emergency Vehicles</h2>
+                        <p>Track and manage all emergency vehicles</p>
+                    </div>
+                    <div class="content-card full-width">
+                        <div class="card-header">
+                            <h3>Vehicle Fleet</h3>
+                            <span class="card-badge">Frequency Pattern Recognition</span>
+                        </div>
+                        <div class="vehicles-list" id="vehiclesListPage">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts Page -->
+                <div class="page-content" data-page-content="alerts">
+                    <div class="page-header">
+                        <h2>Emergency Alerts</h2>
+                        <p>Monitor all emergency alerts and priority signals</p>
+                    </div>
+                    <div class="content-card full-width">
+                        <div class="card-header">
+                            <h3>All Alerts & Priority Signals</h3>
+                            <span class="card-badge">DTMF Signal Processing</span>
+                        </div>
+                        <div class="alerts-container" id="alertsContainerPage">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traffic Control Page -->
+                <div class="page-content" data-page-content="traffic">
+                    <div class="page-header">
+                        <h2>Traffic Signal Control</h2>
+                        <p>Manage traffic signal overrides for emergency operations</p>
+                    </div>
+                    <div class="content-card full-width">
+                        <div class="card-header">
+                            <h3>Traffic Signal Status</h3>
+                            <span class="card-badge">Emergency Override System</span>
+                        </div>
+                        <div class="traffic-signals-grid expanded" id="trafficSignalsGridPage">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operations Map Page -->
+                <div class="page-content" data-page-content="map">
+                    <div class="page-header">
+                        <h2>Operations Map</h2>
+                        <p>Real-time visualization of all responders and vehicles</p>
+                    </div>
+                    <div class="content-card full-width">
+                        <div class="card-header">
+                            <h3>Operations Map</h3>
+                            <span class="card-badge">RFID Tracking</span>
+                        </div>
+                        <div class="city-map-container large" id="cityMapPage">
+                            <div class="city-map" id="cityMapFull">
+                                <!-- Map with responder markers will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div class="page-content" data-page-content="settings">
+                    <div class="page-header">
+                        <h2>System Settings</h2>
+                        <p>Configure system parameters and preferences</p>
+                    </div>
+                    <div class="content-card full-width">
+                        <div class="card-header">
+                            <h3>System Configuration</h3>
+                            <span class="card-badge">Settings</span>
+                        </div>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <label>Radio Frequency Range</label>
+                                <input type="text" value="462.000 - 462.500 MHz" readonly>
+                            </div>
+                            <div class="setting-item">
+                                <label>Signal Update Interval</label>
+                                <input type="text" value="3 seconds" readonly>
+                            </div>
+                            <div class="setting-item">
+                                <label>Emergency Alert Threshold</label>
+                                <input type="text" value="Signal Strength < 70%" readonly>
+                            </div>
+                            <div class="setting-item">
+                                <label>System Mode</label>
+                                <input type="text" value="Demonstration Mode" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <div class="footer-content">
+                    <span class="footer-label">System Type:</span>
+                    <span class="footer-value">Radio Frequency-Based (No Internet Dependency)</span>
+                    <span class="footer-separator">|</span>
+                    <span class="footer-label">Prototype Status:</span>
+                    <span class="footer-value">Demonstration Mode - Simulated Data</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
