@@ -2,7 +2,7 @@
 
 A conceptual prototype web application for visualizing an Assisted Worker Protection System based on Radio Frequency (RFID + DTMF) communication rather than internet-based connectivity.
 
-## 🎯 Overview
+# Overview
 
 This system is designed for high-risk frontline environments such as:
 - Emergency response
@@ -13,7 +13,7 @@ This system is designed for high-risk frontline environments such as:
 
 The application acts as a command and coordination dashboard, similar to a CRM, but designed for radio-based operations.
 
-## ✨ Features
+#Features
 
 - **Real-time Responder Tracking** - Monitor active responders via RFID and DTMF signals
 - **Emergency Vehicle Monitoring** - Track vehicles using frequency pattern recognition
@@ -22,7 +22,7 @@ The application acts as a command and coordination dashboard, similar to a CRM, 
 - **Emergency Alerts** - Real-time alerts and priority signal processing
 - **Dark Mode Interface** - Professional, mission-critical aesthetic
 
-## 🎨 Design
+#Design
 
 - **Color Scheme**: Dark mode with beige accents (#e7d3a8)
 - **Emergency Indicators**: Red (#ef4444) reserved exclusively for emergency situations
@@ -31,20 +31,20 @@ The application acts as a command and coordination dashboard, similar to a CRM, 
   - Yellow: Warning
   - Red: Emergency
 
-## 🚀 Getting Started
+# Getting Started
 
-### Prerequisites
+# Prerequisites
 
 - A modern web browser (Chrome, Firefox, Edge, Safari)
 - No server or backend required
 
-### Installation
+# Installation
 
 1. Clone or download this repository
 2. Open `index.html` in your web browser
 3. That's it! The dashboard will load with simulated data
 
-## 📁 Project Structure
+# Project Structure
 
 ```
 .
@@ -54,20 +54,20 @@ The application acts as a command and coordination dashboard, similar to a CRM, 
 └── README.md          # This file
 ```
 
-## 🔧 Technology Stack
+# Technology Stack
 
 - **HTML5** - Structure and layout
 - **CSS3** - Styling with CSS Grid and Flexbox
 - **Vanilla JavaScript** - No frameworks, pure JavaScript
 
-## 📡 System Architecture
+# System Architecture
 
 - **Communication**: Radio Frequency (RFID + DTMF)
 - **No Internet Dependency**: All operations are radio-based
 - **Device Support**: Motorola APX-series radios and similar equipment
 - **Signal Processing**: Real-time RFID and DTMF signal analysis
 
-## 🎮 Navigation
+# Navigation
 
 The dashboard includes multiple pages accessible via sidebar navigation:
 - **Dashboard** - Main overview with KPIs and real-time status
@@ -78,14 +78,14 @@ The dashboard includes multiple pages accessible via sidebar navigation:
 - **Operations Map** - Full-screen map visualization
 - **Settings** - System configuration
 
-## ⚠️ Important Notes
+# Important Notes
 
 - **Prototype Status**: This is a demonstration prototype
 - **Simulated Data**: All data is simulated for demonstration purposes
 - **No Real Hardware**: No actual database or hardware integration
 - **No Backend**: Pure frontend application
 
-## 🎯 Core Concepts
+# Core Concepts
 
 - Devices communicate via radio frequency, not the internet
 - Workers, vehicles, and responders are identified via RFID and DTMF signals
@@ -93,11 +93,11 @@ The dashboard includes multiple pages accessible via sidebar navigation:
 - Traffic signals respond by shifting from red to green during emergencies
 - Centralized system monitors all units without cloud or internet dependency
 
-## 📝 License
+# License
 
 This is a conceptual prototype demonstration project.
 
-## 👤 Author
+# Author
 
 Assisted Worker Protection System - Radio Frequency Operations Dashboard
 
